@@ -19,7 +19,7 @@ jobs:
       # 1. Descargar el código del repositorio
       - name: Checkout del código
         uses: actions/checkout@v4
-        uses: actions/setup-python@v3
+
 
       # 2. Construir la imagen de Docker
       - name: Construir la Imagen
