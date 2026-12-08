@@ -41,7 +41,7 @@ jobs:
           username: ${{secrets.VPS_USER}}
           password: ${{secrets.VPS_PASSWORD}}
           port: ${{secrets.VPS_HOST_IP}}
-        script:
+          script:
           echo "Conexion exitosa desde Github Actions"
           ls
 
