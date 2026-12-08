@@ -1,0 +1,32 @@
+name: Build y Push Docker Flask
+
+on:
+  push:
+    branches: "main"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    name: Construir y subir imagen Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descargar el código del repositorio
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      # 2. Construir la imagen de Docker
+      - name: Construir la Imagen
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/flask_ci_cd:1.0.0 .
+
+      # 3. Login a GitHub Container Registry (requiere el secret TOKEN_GH)
+      - name: Login a GH
+        run: echo "${{ secrets.TOKEN_GH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      # 4. Subir la imagen a GitHub Packages
+      - name: Subir la imagen a Github
+        run: docker push ghcr.io/${{ github.repository_owner }}/flask_ci_cd:1.0.0
+
