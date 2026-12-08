@@ -23,7 +23,7 @@ jobs:
 
       # 2. Construir la imagen de Docker
       - name: Construir la Imagen
-        run: docker build -t ghcr.io/quitofe/ci-CD:1.0.0 .
+        run: docker build -t ghcr.io/quitofe/ci-cd:1.0.0 .
 
       # 3. Login a GitHub Container Registry (requiere el secret TOKEN_GH)
       - name: Login a GH
@@ -31,5 +31,5 @@ jobs:
 
       # 4. Subir la imagen a GitHub Packages
       - name: Subir la imagen a Github
-        run: docker push ghcr.io/quitofe/ci-CD:1.0.0
+        run: docker push ghcr.io/quitofe/ci-cd:1.0.0
 
