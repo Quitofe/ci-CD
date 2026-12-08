@@ -33,3 +33,15 @@ jobs:
       - name: Subir la imagen a Github
         run: docker push ghcr.io/quitofe/ci-cd:1.0.0
 
+      #5. Coneccion con el SSh
+      - name: Probar conexion ssh
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{secrets.VPS_HOST}}
+          username: ${{secrets.VPS_USER}}
+          password: ${{secrets.VPS_PASSWORD}}
+          port: ${{secrets.VPS_HOST_IP}}
+        script:
+          echo "Conexion exitosa desde Github Actions"
+          ls
+
