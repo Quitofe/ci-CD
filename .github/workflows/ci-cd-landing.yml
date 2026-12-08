@@ -9,24 +9,27 @@ permissions:
   packages: write
 
 jobs:
-  build-and-push:
-    name: Construir y subir imagen Docker
+  mi-ci-cd:
+  #Desplegar el runner
+    name: Desplegar el runner
     runs-on: ubuntu-latest
 
+  #Instalar y configurar python 3.14
     steps:
       # 1. Descargar el código del repositorio
       - name: Checkout del código
         uses: actions/checkout@v4
+        uses: actions/setup-python@v3
 
       # 2. Construir la imagen de Docker
       - name: Construir la Imagen
-        run: docker build -t ghcr.io/${{ github.repository_owner }}/flask_ci_cd:1.0.0 .
+        run: docker build -t ghcr.io/quitofe/ci-CD:1.0.0 .
 
       # 3. Login a GitHub Container Registry (requiere el secret TOKEN_GH)
       - name: Login a GH
-        run: echo "${{ secrets.TOKEN_GH }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
       # 4. Subir la imagen a GitHub Packages
       - name: Subir la imagen a Github
-        run: docker push ghcr.io/${{ github.repository_owner }}/flask_ci_cd:1.0.0
+        run: docker push ghcr.io/quitofe/ci-CD:1.0.0
 
